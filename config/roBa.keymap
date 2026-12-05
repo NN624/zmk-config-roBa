@@ -7,6 +7,7 @@
 // Mac の「キーボードの種類」は roBa だけ ANSI にする（英語配列の記号がそのまま出る）
 // 基本レイヤーはキーマップ案のページ（4章）のとおり: 英語配列と同じ所に「, . / ; '」、内側に Tab・Esc・「-」
 // 修飾キーは左下に Ctrl・Opt・⌘。Shift は Z と / の長押し
+// キーの割り当ては ZMK Studio で管理する。このファイルは Studio の「Restore Stock Settings」で戻る初期の割り当て
 // レイヤー: 0 基本 / 1 記号（右親指 Enter 長押し）/ 2 数字・F キー（左親指 Space 長押し）
 //           3 矢印・編集（左親指 かな 長押し）/ 4 マウス（自動）/ 5 スクロール（I 長押し）
 //           6 ショートカット・Bluetooth（左親指 英数 長押し）
@@ -39,6 +40,27 @@
             bindings = <&mo>, <&to_layer_0>;
             #binding-cells = <2>;
             tapping-term-ms = <200>;
+        };
+
+        // ZMK Studio で割り当てられるように入れておく動き（基本レイヤーでは今は使っていない）
+        // 短く押すと英数などのキー、押したままで ⌘ などの修飾キー（何も押さずに長く押しても修飾キー）
+        thumb_mod: thumb_mod {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            bindings = <&kp>, <&kp>;
+        };
+
+        // ホームポジションの長押しで修飾キー。速く打っている最中（直前 0.15 秒以内に別のキー）は必ず文字にする
+        home_ctrl: home_ctrl {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <220>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
         };
 
         // ⇧BS で Delete（HHKB の Karabiner のルールと同じ）
