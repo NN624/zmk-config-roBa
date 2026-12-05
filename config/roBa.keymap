@@ -5,11 +5,11 @@
 
 // roBa の Mac 用キーマップ（HHKB Studio のキーキャップ用）
 // Mac の「キーボードの種類」は roBa だけ ANSI にする（英語配列の記号がそのまま出る）
-// 記号の並び B: よく打つ「/」を左の人差し指の内側（L11）へ。Tab は L17、Esc は R17
-// 修飾キー B: 左親指の英数を押したままで ⌘、A を押したままで Ctrl（HHKB Studio と同じ指で押す）
+// 基本レイヤーはキーマップ案のページ（4章）のとおり: 英語配列と同じ所に「, . / ; '」、内側に Tab・Esc・「-」
+// 修飾キーは左下に Ctrl・Opt・⌘。Shift は Z と / の長押し
 // レイヤー: 0 基本 / 1 記号（右親指 Enter 長押し）/ 2 数字・F キー（左親指 Space 長押し）
 //           3 矢印・編集（左親指 かな 長押し）/ 4 マウス（自動）/ 5 スクロール（I 長押し）
-//           6 ショートカット・Bluetooth（左下の角 L18 を押したまま）
+//           6 ショートカット・Bluetooth（左親指 英数 長押し）
 
 &mt {
     flavor = "balanced";
@@ -41,26 +41,6 @@
             tapping-term-ms = <200>;
         };
 
-        // 左親指: 短く押すと英数、押したままで ⌘（何も押さずに長く押しても ⌘ になるので、⌘＋クリックもできる）
-        thumb_mod: thumb_mod {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <200>;
-            bindings = <&kp>, <&kp>;
-        };
-
-        // A の長押しで Ctrl。速く打っている最中（直前 0.15 秒以内に別のキー）は必ず A にする
-        home_ctrl: home_ctrl {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <220>;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <150>;
-            bindings = <&kp>, <&kp>;
-        };
-
         // ⇧BS で Delete（HHKB の Karabiner のルールと同じ）
         bspc_del: backspace_delete {
             compatible = "zmk,behavior-mod-morph";
@@ -76,10 +56,10 @@
         default_layer {
             display-name = "Base";
             bindings = <
-&kp Q              &kp W         &kp E         &kp R                    &kp T                                                     &kp Y      &kp U  &lt 5 I    &kp O    &kp P
-&home_ctrl LCTRL A &kp S         &kp D         &kp F                    &kp G        &kp SLASH                     &kp MINUS  &kp H      &kp J  &kp K      &kp L    &kp SEMI
-&mt LSHIFT Z       &kp X         &kp C         &kp V                    &kp B        &kp TAB                       &kp SQT    &kp N      &kp M  &kp COMMA  &kp DOT  &mt RSHIFT ESC
-&mo 6              &kp LALT      &kp LGUI      &thumb_mod LGUI LANG2    &lt 2 SPACE  &lt_to_layer_0 3 LANG1        &bspc_del  &lt 1 ENTER                       &kp EQUAL
+&kp Q            &kp W         &kp E         &kp R                     &kp T                                                     &kp Y      &kp U  &lt 5 I    &kp O    &kp P
+&kp A            &kp S         &kp D         &kp F                     &kp G        &kp TAB                       &kp MINUS  &kp H      &kp J  &kp K      &kp L    &kp SEMI
+&mt LSHIFT Z     &kp X         &kp C         &kp V                     &kp B        &kp ESC                       &kp SQT    &kp N      &kp M  &kp COMMA  &kp DOT  &mt RSHIFT SLASH
+&kp LCTRL        &kp LALT      &kp LGUI      &lt_to_layer_0 6 LANG2    &lt 2 SPACE  &lt_to_layer_0 3 LANG1        &bspc_del  &lt 1 ENTER                       &kp EQUAL
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
