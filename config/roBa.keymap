@@ -7,7 +7,7 @@
 // Mac の「キーボードの種類」は roBa だけ ANSI にする（英語配列の記号がそのまま出る）
 // 修飾キーは左下に Ctrl・Opt・⌘。Shift は Z と / の長押し。入力の切り替えは F19（Karabiner が英数⇔かなを切り替える）
 // キーの割り当ては ZMK Studio で管理する。このファイルは Studio の「Restore Stock Settings」で戻る初期の割り当て
-// レイヤー: 0 基本 / 1 スクロール（K 長押し）/ 2 記号・数字（左親指 Enter 長押し）/ 3 矢印（右親指 BS 長押し、H J K L）
+// レイヤー: 0 基本 / 1 スクロール（K 長押し）/ 2 記号・数字（左親指 Enter 長押し）/ 3 矢印（右親指 BS 長押し、H J K L）。Q と P は書き込みモード（押した側の手）
 // スクロールの判定はレイヤーの並び順（番号 1＝上から 2 番目）で決まる。Studio でレイヤーを消したり、スクロールより上へ動かしたりしない
 
 &mt {
@@ -119,7 +119,7 @@
         ARROW {
             display-name = "Arrow";
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans    &trans    &trans
+&bootloader  &trans  &trans  &trans  &trans                  &trans  &trans    &trans    &trans    &bootloader
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans    &trans    &trans    &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                  &trans
