@@ -6,7 +6,7 @@
 // roBa の Mac 用キーマップ（HHKB Studio のキーキャップ用）
 // Mac の「キーボードの種類」は roBa だけ ANSI にする（英語配列の記号がそのまま出る）
 // 修飾キーは左下に Ctrl・⌘、Opt は Space の長押し、右下に右 Shift。入力の切り替えは F19（Karabiner が英数⇔かなを切り替える）
-// 数字の段がないので、Opt を押しながら Q〜P で Opt＋1〜0 を送る（mod-morph。Karabiner なしでも効く）
+// 数字の段がないので、Opt を押しながら Q〜P で Opt＋1〜0 を送る（Karabiner のルール。ファームウェアには入れない）
 // キーの割り当ては ZMK Studio で管理する。このファイルは Studio の「Restore Stock Settings」で戻る初期の割り当て
 // レイヤー: 0 基本 / 1 スクロール（K 長押し）/ 2 記号・数字（左親指 Enter 長押し）/ 3 矢印・移動（右親指 BS 長押し、H J K L の矢印、左右に戻る・進む、← → の上に前・次のタブ）
 // スクロールの判定はレイヤーの並び順（番号 1＝上から 2 番目）で決まる。Studio でレイヤーを消したり、スクロールより上へ動かしたりしない
@@ -61,87 +61,6 @@
             bindings = <&kp>, <&kp>;
         };
 
-        // Q〜P: 普段は文字、Opt を押しているときは Opt＋数字（数字の段の代わり）
-        q_opt_1: q_opt_1 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "Q (Opt 1)";
-            #binding-cells = <0>;
-            bindings = <&kp Q>, <&kp LA(N1)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
-        w_opt_2: w_opt_2 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "W (Opt 2)";
-            #binding-cells = <0>;
-            bindings = <&kp W>, <&kp LA(N2)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
-        e_opt_3: e_opt_3 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "E (Opt 3)";
-            #binding-cells = <0>;
-            bindings = <&kp E>, <&kp LA(N3)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
-        r_opt_4: r_opt_4 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "R (Opt 4)";
-            #binding-cells = <0>;
-            bindings = <&kp R>, <&kp LA(N4)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
-        t_opt_5: t_opt_5 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "T (Opt 5)";
-            #binding-cells = <0>;
-            bindings = <&kp T>, <&kp LA(N5)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
-        y_opt_6: y_opt_6 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "Y (Opt 6)";
-            #binding-cells = <0>;
-            bindings = <&kp Y>, <&kp LA(N6)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
-        u_opt_7: u_opt_7 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "U (Opt 7)";
-            #binding-cells = <0>;
-            bindings = <&kp U>, <&kp LA(N7)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
-        i_opt_8: i_opt_8 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "I (Opt 8)";
-            #binding-cells = <0>;
-            bindings = <&kp I>, <&kp LA(N8)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
-        o_opt_9: o_opt_9 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "O (Opt 9)";
-            #binding-cells = <0>;
-            bindings = <&kp O>, <&kp LA(N9)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
-        p_opt_0: p_opt_0 {
-            compatible = "zmk,behavior-mod-morph";
-            display-name = "P (Opt 0)";
-            #binding-cells = <0>;
-            bindings = <&kp P>, <&kp LA(N0)>;
-            mods = <(MOD_LALT|MOD_RALT)>;
-        };
-
         // スクロール用の文字キーの長押し（Studio で K に割り当てる）。0.2 秒以上押すとスクロールレイヤー
         // 打っている最中（直前 0.15 秒以内に別のキー）は、長く押していても必ず文字にする
         scroll_lt: scroll_lt {
@@ -169,7 +88,7 @@
         default_layer {
             display-name = "Base";
             bindings = <
-&q_opt_1         &w_opt_2      &e_opt_3      &r_opt_4        &t_opt_5                                      &y_opt_6   &u_opt_7       &i_opt_8   &o_opt_9 &p_opt_0
+&kp Q            &kp W         &kp E         &kp R           &kp T                                         &kp Y      &kp U          &kp I      &kp O    &kp P
 &kp A            &kp S         &kp D         &kp F           &kp G        &kp TAB             &kp MINUS    &kp H      &kp J          &scroll_lt 1 K &kp L &kp SEMI
 &kp Z            &kp X         &kp C         &kp V           &kp B        &kp ESC             &kp SQT      &kp N      &kp M          &kp COMMA  &kp DOT  &kp RSHIFT
 &kp LCTRL        &none         &kp LGUI      &lt 2 ENTER     &mt LALT SPACE &none             &kp F19      &lt 3 BACKSPACE                     &kp EQUAL
