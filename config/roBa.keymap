@@ -23,7 +23,7 @@
     scroll-layers = <5>;
 };
 
-// ボールを動かすと（スクロールでも）マウスレイヤーを 1 秒だけ有効にする
+// ボールを動かすか（スクロールでも）クリックすると、マウスレイヤーを 1 秒だけ有効にする
 // クリック（J・L）と修飾キー（右 Shift・Ctrl・Opt・⌘）以外を押すと、その場で切れる
 // 打鍵の直後 150ms はボールに触れても有効にしない
 &zip_temp_layer {
@@ -32,6 +32,10 @@
 };
 
 &trackball_listener {
+    input-processors = <&zip_temp_layer 4 1000>;
+};
+
+&mkp_input_listener {
     input-processors = <&zip_temp_layer 4 1000>;
 };
 
