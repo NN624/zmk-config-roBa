@@ -2,7 +2,6 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
-#include <input/processors.dtsi>
 
 // roBa の Mac 用キーマップ（HHKB Studio のキーキャップ用）
 // Mac の「キーボードの種類」は roBa だけ ANSI にする（英語配列の記号がそのまま出る）
@@ -10,7 +9,7 @@
 // 修飾キーは左下に Ctrl・Opt・⌘。Shift は Z と / の長押し
 // キーの割り当ては ZMK Studio で管理する。このファイルは Studio の「Restore Stock Settings」で戻る初期の割り当て
 // レイヤー: 0 基本 / 1 記号（右親指 Enter 長押し）/ 2 数字・F キー（左親指 Space 長押し）
-//           3 矢印・編集（左親指 かな 長押し）/ 4 マウス（自動）/ 5 スクロール（I 長押し）
+//           3 矢印・編集（左親指 かな 長押し）/ 4 マウス（自動では入らない）/ 5 スクロール（I 長押し）
 //           6 ショートカット・Bluetooth（左親指 英数 長押し）
 
 &mt {
@@ -21,22 +20,6 @@
 
 &trackball {
     scroll-layers = <5>;
-};
-
-// ボールを動かすか（スクロールでも）クリックすると、マウスレイヤーを 1 秒だけ有効にする
-// クリック（J・L）と修飾キー（右 Shift・Ctrl・Opt・⌘）以外を押すと、その場で切れる
-// 打鍵の直後 150ms はボールに触れても有効にしない
-&zip_temp_layer {
-    excluded-positions = <18 20 33 34 35 36>;
-    require-prior-idle-ms = <150>;
-};
-
-&trackball_listener {
-    input-processors = <&zip_temp_layer 4 1000>;
-};
-
-&mkp_input_listener {
-    input-processors = <&zip_temp_layer 4 1000>;
 };
 
 / {
